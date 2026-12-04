@@ -1,47 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lista de tareas con progreso</title>
-    <link rel="stylesheet" href="styles/style.css">
-    <script src="js/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de tareas con progreso</title>
+  <link rel="stylesheet" href="styles/style.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
+  <main class="contenedor">
+    <h1>Lista de tareas</h1>
 
-    <main class="contenedor">
-        <h1>Lista de tareas</h1>
+    <section class="resumen" aria-label="Resumen de tareas">
+      <p>
+        Total: <strong id="total">0</strong>
+        <span aria-hidden="true">|</span>
+        Completadas: <strong id="completadas">0</strong>
+        <span aria-hidden="true">|</span>
+        Pendientes: <strong id="pendientes">0</strong>
+      </p>
 
-        <section class="resumen">
-            <p>
-                Total: <span id="total">0</span> |
-                Completadas: <span id="completadas">0</span> |
-                Pendientes: <span id="pendientes">0</span>
-            </p>
+      <div
+        class="barra-progreso"
+        role="progressbar"
+        aria-label="Progreso de tareas completadas"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+      >
+        <div id="progreso" class="barra-progreso__relleno"></div>
+      </div>
 
-            <div class="barra-progreso">
-                <div id="progreso" class="progreso"></div>
-            </div>
+      <p id="porcentaje">0 % completado</p>
+    </section>
 
-            <p id="porcentaje">0 % completado</p>
-        </section>
+    <section class="formulario" aria-label="Agregar una tarea">
+      <div class="formulario__controles">
+        <label for="nueva-tarea" class="oculto-visualmente">
+          Escribe una tarea
+        </label>
 
-        <form id="formulario">
-            <input
-                type="text"
-                id="entrada-tarea"
-                placeholder="Escribe una tarea..."
-                aria-label="Escribe una tarea"
-            >
+        <input
+          id="nueva-tarea"
+          type="text"
+          placeholder="Escribe una tarea..."
+          autocomplete="off"
+          maxlength="150"
+        >
 
-            <button type="submit">Agregar</button>
+        <button id="boton-agregar" type="button">
+          Agregar
+        </button>
+      </div>
 
-            <p id="mensaje-error" class="error" aria-live="polite"></p>
-        </form>
+      <p
+        id="mensaje-error"
+        class="mensaje-error"
+        role="alert"
+        aria-live="polite"
+      ></p>
+    </section>
 
-        <ul id="lista-tareas"></ul>
-    </main>
+    <section aria-label="Tareas registradas">
+      <p id="mensaje-vacio" class="mensaje-vacio">
+        No hay tareas registradas.
+      </p>
 
+      <ul id="lista-tareas" class="lista-tareas"></ul>
+    </section>
+  </main>
 </body>
 </html>
