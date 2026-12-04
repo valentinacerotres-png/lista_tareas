@@ -1,0 +1,239 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --azul: #21c5ca;
+  --azul-oscuro: #15968b;
+  --morado: #c05cee;
+  --morado-oscuro: #64196b;
+  --verde-claro: #dcfce7;
+  --verde-borde: #86efac;
+  --gris-claro: #f1f5f9;
+  --gris: #5d6b7e;
+  --texto: #1e293b;
+  --blanco: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 24px 16px;
+  overflow-x: hidden;
+  color: var(--texto);
+  background-color: #e2e8f0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 28px;
+  border-radius: 14px;
+  background-color: var(--blanco);
+  box-shadow: 0 10px 30px rgb(15 23 42 / 12%);
+}
+
+h1 {
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+.resumen {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.resumen p {
+  margin: 10px 0;
+}
+
+.barra-progreso {
+  width: 100%;
+  height: 24px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: #cbd5e1;
+}
+
+.barra-progreso__relleno {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background-color: var(--azul);
+  transition: width 250ms ease;
+}
+
+.formulario {
+  margin-bottom: 24px;
+}
+
+.formulario__controles {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 8px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 20%);
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  color: var(--blanco);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+#boton-agregar {
+  padding: 12px 18px;
+  background-color: var(--azul);
+}
+
+#boton-agregar:hover {
+  background-color: var(--azul-oscuro);
+}
+
+.mensaje-error {
+  min-height: 20px;
+  margin: 8px 0 0;
+  color: var(--morado);
+  font-size: 0.9rem;
+}
+
+.mensaje-vacio {
+  margin: 20px 0 0;
+  padding: 18px;
+  border-radius: 8px;
+  color: var(--gris);
+  background-color: var(--gris-claro);
+  text-align: center;
+}
+
+.lista-tareas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background-color: #f8fafc;
+}
+
+.tarea__texto {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.tarea__acciones {
+  display: flex;
+  flex-shrink: 0;
+  gap: 8px;
+}
+
+.tarea__boton {
+  padding: 9px 12px;
+}
+
+.tarea__boton--completar {
+  background-color: var(--azul);
+}
+
+.tarea__boton--completar:hover {
+  background-color: var(--azul-oscuro);
+}
+
+.tarea__boton--eliminar {
+  background-color: var(--morado);
+}
+
+.tarea__boton--eliminar:hover {
+  background-color: var(--morado-oscuro);
+}
+
+.tarea--completada {
+  border-color: var(--verde-borde);
+  background-color: var(--verde-claro);
+}
+
+.tarea--completada .tarea__texto {
+  color: #166534;
+  text-decoration: line-through;
+}
+
+.oculto-visualmente {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+[hidden] {
+  display: none;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 0;
+  }
+
+  .contenedor {
+    min-height: 100vh;
+    padding: 20px 14px;
+    border-radius: 0;
+  }
+
+  .formulario__controles {
+    flex-direction: column;
+  }
+
+  #boton-agregar {
+    width: 100%;
+  }
+
+  .tarea {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .tarea__acciones {
+    width: 100%;
+  }
+
+  .tarea__boton {
+    flex: 1;
+  }
+}
