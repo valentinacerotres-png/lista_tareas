@@ -74,3 +74,69 @@ function agregarTarea() {
   actualizarResumen();
 }
 
+function alternarTarea(tarea, boton) {
+  const estaCompletada = tarea.classList.toggle("tarea--completada");
+
+  boton.textContent = estaCompletada ? "Desmarcar" : "Completar";
+  boton.setAttribute(
+    "aria-label",
+    estaCompletada
+      ? "Desmarcar tarea como completada"
+      : "Marcar tarea como completada"
+  );
+}
+
+function actualizarResumen() {
+  const total = listaTareas.querySelectorAll(".tarea").length;
+  const completadas = listaTareas.querySelectorAll(
+    ".tarea--completada"
+  ).length;
+  const pendientes = total - completadas;
+
+  const porcentaje =
+    total === 0
+      ? 0
+      : Math.round((completadas / total) * 100);
+
+  totalElemento.textContent = total;
+  completadasElemento.textContent = completadas;
+  pendientesElemento.textContent = pendientes;
+  porcentajeElemento.textContent = `${porcentaje} % completado`;
+
+  progresoElemento.style.width = `${porcentaje}%`;
+  barraProgreso.setAttribute("aria-valuenow", String(porcentaje));
+
+  mensajeVacio.hidden = total !== 0;
+}
+
+botonAgregar.addEventListener("click", agregarTarea);
+
+campoTarea.addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter") {
+    evento.preventDefault();
+    agregarTarea();
+  }
+});
+
+// Delegación de eventos: un solo listener controla todos los botones.
+listaTareas.addEventListener("click", (evento) => {
+  const boton = evento.target.closest("button[data-accion]");
+
+  if (!boton || !listaTareas.contains(boton)) {
+    return;
+  }
+
+  const tarea = boton.closest(".tarea");
+
+  if (boton.dataset.accion === "alternar") {
+    alternarTarea(tarea, boton);
+  }
+
+  if (boton.dataset.accion === "eliminar") {
+    tarea.remove();
+  }
+
+  actualizarResumen();
+});
+
+actualizarResumen();
